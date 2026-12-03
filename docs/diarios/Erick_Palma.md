@@ -21,8 +21,8 @@
 | Fecha | Sesión | Tareas Realizadas | Tiempo | Problemas Encontrados | Soluciones Aplicadas | Reflexión/aprendizaje |
 | ------ | ----- | ---- | ----- | ---- | ---- | ----- |
 | 05/11 | S3 | Test de Scrum | 3h | N/A | N/A | Aprender sobre Scrum y GitHubs Actions |
-| ------ | ----- | ---- | ----- | ---- | ---- | ----- |
-| ------ | ----- | ---- | ----- | ---- | ---- | ----- |
+| 19/11 | S4 | Actualizado PROYECTO.md | 30min | N/A | N/A | Usar IA para organizar documentos |
+| 23/11 | S5 | Crear user stories | 2h | N/A | N/A | Usar Scrum para manejar un tablero en GitHub |
 | ------ | ----- | ---- | ----- | ---- | ---- | ----- |
 
 ### Diciembre 2026
