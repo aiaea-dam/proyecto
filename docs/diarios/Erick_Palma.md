@@ -21,7 +21,7 @@
 | Fecha | Sesión | Tareas Realizadas | Tiempo | Problemas Encontrados | Soluciones Aplicadas | Reflexión/aprendizaje |
 | ------ | ----- | ---- | ----- | ---- | ---- | ----- |
 | 05/11 | S3 | Test de Scrum | 3h | N/A | N/A | Aprender sobre Scrum y GitHubs Actions |
-| ------ | ----- | ---- | ----- | ---- | ---- | ----- |
+| 19/11 | S4 | Test sobre conceptos de IA | 2h | N/A | N/A | Aprender a usar  |
 | ------ | ----- | ---- | ----- | ---- | ---- | ----- |
 | ------ | ----- | ---- | ----- | ---- | ---- | ----- |
 
