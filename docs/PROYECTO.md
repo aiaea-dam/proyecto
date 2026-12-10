@@ -107,14 +107,14 @@ flowchart LR
 
 ### Calendario de Sprints y Fases de Desarrollo
 
-|   Sprint   |  Semanas   |   Fechas   | Objetivo Principal | Entregable Clave |
-| :--------: | :--------: | :--------: | :----------------- | :--------------- |
-| 1 | 1/2 | 29/11/26 | Planificar el proyecto  | Repositorio Github con archivo PROYECTO.md y pdf en aules       |
-| 2 | 2/3 | 05/11/26 | <!-- * --> | <!-- * --> |
-| 3 | 3/4 | 12/11/26 | <!-- * --> | <!-- * --> |
-| 4 | 4/5 | 19/11/26 | <!-- * --> | <!-- * --> |
-| 5 | 5/6 | 26/11/26 | <!-- * --> | <!-- * --> |
-
+|   Sprint    |   Fechas   | Objetivo Principal | Entregable Clave |
+| :--------: | :--------: | :----------------- | :--------------- |
+| 1 | 07/12/2026 - 20/12/2026 | N/A | N/A |
+| 2 | 07/01/2027 - 17/01/2027 | N/A | N/A |
+| 3 | 18/01/2027 - 31/01/2027 | N/A | N/A |
+| 4 | 01/02/2027 - 14/02/2027 | N/A | N/A |
+| 5 | 15/02/2027 - 28/02/2027 | N/A | N/A |
+| 6 | 01/03/2027 - 14/03/2027 | N/A | N/A |
 
 ### Reparto de Funcionalidades Individuales (Fase FE)
 
