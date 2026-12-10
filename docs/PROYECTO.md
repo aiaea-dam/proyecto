@@ -1,45 +1,51 @@
-# Propuesta de Proyecto: <!-- TITULO PROYECTO -->
+# Propuesta de proyecto: Timely
 
-## Título del Proyecto
-
-Timely
-
-<!-- IMAGEN -->
+<img src="icono_app.png" alt="alt text" width="200">
 
 ## Datos del Equipo
 
 * **Nombre del Proyecto:** Timely
 * **Equipo:** AIAEA
 * **Miembros del Equipo:**
-  * Aaron Quirant Chacón
-  * Álvaro Monsonis Mas
-  * Ayrton Didier Sella
-  * Erick Palma Banda
-  * Illia Zhuraveluno
+  * Aaron Quirant Chacón (Gestor)
+  * Álvaro Monsonis Mas (Analista)
+  * Ayrton Didier Sella (Divergente)
+  * Erick Palma Banda (Analista)
+  * Illia Zhuravel (Colaborador)
 * **Curso:** 2 DAM A
 * **Fecha de inicio:** 22|29/11/2026
 
 ## Alineación con los Objetivos de Desarrollo Sostenible (ODS)
 
-* **ODS 4:** Educación - Nuestra app permite organizar el horario escolar, consultar las clases y gestionar las faltas de asistencia de forma sencilla y eficiente.
-* **ODS 12:** Producción responsable - Al utilizar una aplicación móvil para gestionar el horario y las faltas, reducimos el uso de papel y fomentamos hábitos más sostenibles.
-* **ODS 15:** Vida terrestre -  Al reducir el consumo de papel, contribuimos a disminuir la tala de árboles y a proteger los bosques y la biodiversidad.
+* **ODS 04: Educación de calidad:** Garantizar una educación inclusiva y de calidad. Nuestra aplicación facilita el seguimiento de las faltas de asistencia y la organización de las actividades académicas, ayudando al alumnado a mantener un mejor control de sus responsabilidades.
+* **ODS 12: Producción y consumo responsables:** Reducir la generación de residuos mediante la prevención, reducción, reciclaje y reutilización. Nuestra aplicación sustituye documentos físicos por registros digitales, reduciendo el consumo de papel.
+* **ODS 15: Vida de ecosistemas terrestres:** Promover la gestión sostenible de los bosques y luchar contra la deforestación. Al reducir el uso de papel mediante la digitalización, contribuimos indirectamente a disminuir la presión sobre los recursos forestales.
 
 ## Descripción del Problema
 
-Muchas veces resulta difícil organizar las tareas y actividades del día a día. Es fácil olvidarse de exámenes, trabajos, reuniones o incluso del horario de clase o de trabajo.
+En el día a día, organizar y gestionar correctamente las tareas y actividades puede convertirse en un desafío. La acumulación de responsabilidades, la falta de planificación y la dificultad para llevar un seguimiento de las obligaciones hacen que, en muchas ocasiones, se olviden fechas importantes, entregas de trabajos, exámenes, reuniones o compromisos personales.
+
+Además, no siempre resulta sencillo tener toda la información organizada en un mismo lugar, lo que puede provocar confusiones con los horarios de clase o de trabajo, una mala distribución del tiempo y dificultades para establecer prioridades.
 
 ## Descripción de la Solución Propuesta
 
-Nuestra aplicación permite organizar de forma sencilla los horarios escolares y laborales desde el móvil. También permite añadir eventos importantes, como exámenes, entregas de trabajos o reuniones, y recibir notificaciones para no olvidarlos. Además, incluye una función para gestionar las faltas de asistencia y llevar un mejor control de ellas.
+Nuestra aplicación ofrece una solución práctica e intuitiva para mejorar la organización y la gestión del tiempo en el día a día, permitiendo a los usuarios tener toda su planificación académica y laboral centralizada en un único lugar, directamente desde su dispositivo móvil u ordenador.
+
+A través de la aplicación, es posible crear y consultar horarios escolares o laborales, organizar las actividades diarias y añadir eventos importantes, como exámenes, entregas de trabajos, reuniones o cualquier otro compromiso. Además, cuenta con un sistema de notificaciones y recordatorios que avisa al usuario de los próximos eventos y fechas relevantes, ayudándole a evitar olvidos y a cumplir con sus responsabilidades.
+
+Por otro lado, incorpora una funcionalidad específica para registrar y gestionar las faltas de asistencia, permitiendo llevar un seguimiento de las ausencias y consultar la información de forma rápida y sencilla.
 
 ## Actores y Roles
 
-* **Usuario General:** Estudiantes, trabajadores o cualquier persona que requiera gestionar su tiempo, horarios y actividades bajo un modelo flexible y unificado.
+* **Usuario administrador:** Estudiantes, trabajadores o cualquier persona que requiera gestionar su tiempo, horarios y actividades bajo un modelo flexible y unificado.
+* **Usuario:** Es el estudiante que utiliza la aplicación para consultar su horario académico, visualizar las actividades y eventos programados, recibir notificaciones y consultar sus faltas de asistencia, permitiéndole organizar mejor sus responsabilidades académicas.
 
 ## Arquitectura general
 
-Aplicación móvil Android nativa desarrollada con Kotlin y Jetpack Compose (Material 3). Implementa una arquitectura **MVI (Model-View-Intent)** con flujo unidireccional de datos (UDF / Unidirectional Data Flow), estado inmutable (`UiState`), eventos de usuario (`UiIntent`) y efectos secundarios (`UiEffect`). La persistencia local se realiza de forma reactiva mediante Room Database (SQLite) y Kotlin Coroutines / Flow. En una fase posterior, se integrará sincronización con backend remoto.
+La solución estará compuesta por dos aplicaciones independientes que compartirán el modelo de datos y, en una fase posterior, los servicios de sincronización.
+
+   * **Aplicación Android:** Implementa una arquitectura MVI (Model-View-Intent) con flujo unidireccional de datos (UDF / Unidirectional Data Flow), estado inmutable (UiState), eventos de usuario (UiIntent) y efectos secundarios (UiEffect).
+   * **Aplicación WPF:** Aplicación de escritorio desarrollada con C# y WPF (.NET), destinada a la administración y gestión centralizada del sistema. Implementará una arquitectura MVVM (Model-View-ViewModel), separando la interfaz gráfica de la lógica de negocio y el acceso a datos.
 
 ## Casos de Uso Principales (Modelo Unificado)
 
@@ -107,10 +113,10 @@ Aplicación móvil Android nativa desarrollada con Kotlin y Jetpack Compose (Mat
 https://github.com/aiaea-dam/proyecto.git
 |-- docs/
 |     |-- PROYECTO.md
-|     |-- DISEÑO.md
+|     |-- icono_app.png
 |     |-- diarios
 |            |-- Aaron_Quirant.md
-|            |-- Alavaro_Monsonis.md
+|            |-- Alvaro_Monsonis.md
 |            |-- Ayrton_Sella.md
 |            |-- Erick_Palma.md
 |            |-- Illia_Zhuravel.md
