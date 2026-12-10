@@ -6,9 +6,12 @@
 
 ## Índice de Meses
 
-- [Octubre 26](#octubre-2026)
-- [Noviembre 26](#noviembre-2026)
-- [Diciembre 26]()
+- [Diario de Trabajo individual](#diario-de-trabajo-individual)
+  - [Ayrton Didier Gianluca Sella | 2 DAM A](#ayrton-didier-gianluca-sella--2-dam-a)
+  - [Índice de Meses](#índice-de-meses)
+  - [Octubre 2026](#octubre-2026)
+  - [Noviembre 2026](#noviembre-2026)
+  - [Diciembre 2026](#diciembre-2026)
 
 ---
 
