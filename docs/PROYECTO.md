@@ -109,16 +109,14 @@ flowchart LR
 
 |   Sprint    |   Fechas   | Objetivo Principal | Entregable Clave |
 | :--------: | :--------: | :----------------- | :--------------- |
-| 1 | 07/12/2026 - 20/12/2026 | N/A | N/A |
-| 2 | 07/01/2027 - 17/01/2027 | N/A | N/A |
-| 3 | 18/01/2027 - 31/01/2027 | N/A | N/A |
-| 4 | 01/02/2027 - 14/02/2027 | N/A | N/A |
-| 5 | 15/02/2027 - 28/02/2027 | N/A | N/A |
-| 6 | 01/03/2027 - 14/03/2027 | N/A | N/A |
+| 1 | 07/12/2026 - 20/12/2026 | Prototipado UI/UX | Prototipos navegables en Figma de la App móvil y de la App de escritorio |
+| 2 | 07/01/2027 - 17/01/2027 | Modelo de dominio y mocks en Kotlin, base de datos en Java | Clases de dominio con mocks en Kotlin y definir estructura base de datos(import.sql) |
+| 3 | 18/01/2027 - 31/01/2027 | Frontend móvil y WPF | Implementación de pantallas en Android (material3, JetPackCompose, MVI), implementación vistas xaml |
+| 4 | 01/02/2027 - 14/02/2027 | Lógica del Frontend | Edición de eventos, actividades, horarios, etc... |
+| 5 | 15/02/2027 - 28/02/2027 | Crear servidor API Rest | Servidor API Rest |
+| 6 | 01/03/2027 - 14/03/2027 | Conexiones Frontend - Backend | Mostrar y editar datos del backend en el frontend |
 
 ### Reparto de Funcionalidades Individuales (Fase FE)
-
-<!-- * -->
 
 1. **Aaron Quirant Chacón (Gestor)** - Desarrollo de la ventana principal, navegación entre secciones y dashboard administrativo.
 2. **Álvaro Monsonis Mas (Analista)** - Desarrollo de las interfaces de gestión de actividades, categorías y horarios.
