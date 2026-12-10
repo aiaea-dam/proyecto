@@ -37,12 +37,30 @@ Por otro lado, incorpora una funcionalidad específica para registrar y gestiona
 
 ## Actores y Roles
 
-* **Usuario administrador:** Estudiantes, trabajadores o cualquier persona que requiera gestionar su tiempo, horarios y actividades bajo un modelo flexible y unificado.
-* **Usuario:** Es el estudiante que utiliza la aplicación para consultar su horario académico, visualizar las actividades y eventos programados, recibir notificaciones y consultar sus faltas de asistencia, permitiéndole organizar mejor sus responsabilidades académicas.
+* **Usuario:** Es el estudiante o profesor que utiliza la aplicación para consultar su horario académico, visualizar las actividades y eventos programados, recibir notificaciones y consultar sus faltas de asistencia, permitiéndole organizar mejor sus responsabilidades académicas.
+   - **Propietario (Administrador):** Usuario que crea un horario y tiene permisos completos para gestionarlo, pudiendo crear, modificar y eliminar actividades, eventos y franjas horarias. También puede invitar a otros usuarios para que accedan a su horario.
+   - **Invitado (Lector):** Usuario que accede a un horario mediante una invitación del propietario. Puede consultar las actividades, horarios y eventos, pero no tiene permisos para crear, modificar ni eliminar información.
 
 ## Arquitectura general
 
 La solución estará compuesta por dos aplicaciones independientes que compartirán el modelo de datos y, en una fase posterior, los servicios de sincronización.
+
+```mermaid
+flowchart LR
+    subgraph FC["Timely"]
+        D["App Android"]
+        A["App WPF"]
+
+        subgraph S["Servidor"]
+            API["API REST<br/>Java"]
+            DB[("MySQL<br/>BD")]
+            API -->|ORM| DB
+        end
+
+        D -->|HTTP| API
+        A -->|HTTP| API
+    end
+```
 
    * **Aplicación Android:** Implementa una arquitectura MVI (Model-View-Intent) con flujo unidireccional de datos (UDF / Unidirectional Data Flow), estado inmutable (UiState), eventos de usuario (UiIntent) y efectos secundarios (UiEffect).
    * **Aplicación WPF:** Aplicación de escritorio desarrollada con C# y WPF (.NET), destinada a la administración y gestión centralizada del sistema. Implementará una arquitectura MVVM (Model-View-ViewModel), separando la interfaz gráfica de la lógica de negocio y el acceso a datos.
@@ -51,24 +69,28 @@ La solución estará compuesta por dos aplicaciones independientes que compartir
 
 | Caso de Uso | Descripción | Prioridad |
 | --- | --- | --- |
-| 1 | **Crear y gestionar actividades:** Crear materias, turnos de trabajo o tareas con nombre, color, ubicación, contacto y horas planificadas | Alta |
-| 2 | **Asignar actividades al horario:** Ubicar actividades en franjas horarias semanales recurrentes (día de la semana, hora inicio/fin) | Alta |
-| 3 | **Visualizar cuadrícula de horario:** Vista interactiva diaria y semanal con Jetpack Compose | Alta |
-| 4 | **Modificar y eliminar franjas horarias:** Editar horas o eliminar franjas recurrentes del horario | Alta |
-| 5 | **Cancelar instancia puntual de horario:** Anular una clase o turno en una fecha específica sin afectar la regla recurrente semanal | Alta |
-| 6 | **Cálculo y seguimiento del total de horas:** Visualizar automáticamente el cómputo total de horas semanales y por actividad | Alta |
-| 7 | **Persistencia local (Room SQLite):** Guardado reactivo y local de todas las actividades, horarios y eventos | Alta |
-| 8 | **Introducir eventos en la agenda:** Registrar exámenes, entregas o reuniones asociados a una actividad o fecha específica | Media |
-| 9 | **Consultar y modificar eventos:** Calendario y feed cronológico de eventos próximos | Media |
+| 1 | **Inicio sesión usuario:** Los diferentes tipos de usuarios pueden acceder a su cuenta. | Alta |
+| 2 | **Crear y gestionar actividades:** Crear materias, turnos de trabajo o tareas con nombre, color, ubicación, contacto y horas planificadas | Alta |
+| 3 | **Asignar actividades al horario:** Ubicar actividades en franjas horarias semanales recurrentes (día de la semana, hora inicio/fin) | Alta |
+| 4 | **Visualizar cuadrícula de horario:** Vista interactiva diaria y semanal con Jetpack Compose | Alta |
+| 5 | **Modificar y eliminar franjas horarias:** Editar horas o eliminar franjas recurrentes del horario | Alta |
+| 6 | **Cancelar instancia puntual de horario:** Anular una clase o turno en una fecha específica sin afectar la regla recurrente semanal | Alta |
+| 7 | **Cálculo y seguimiento del total de horas:** Visualizar automáticamente el cómputo total de horas semanales y por actividad | Alta |
+| 8 | **Introducir y modificar eventos en la agenda:** Registrar exámenes, entregas o reuniones asociados a una actividad o fecha específica | Media |
+| 9 | **Consultar eventos:** Calendario y feed cronológico de eventos próximos | Media |
 | 10 | **Registrar faltas de asistencia:** Anotar faltas justificadas/no justificadas vinculadas a actividades con control de asistencia | Media |
 | 11 | **Control y alerta de faltas restantes:** Cálculo automático de horas de falta restantes según el límite establecido | Media |
 | 12 | **Notificaciones y recordatorios:** Avisos push locales previos al inicio de actividades o eventos (WorkManager / AlarmManager) | Media |
 | 13 | **Detección y resolución de solapamientos:** Advertir o prevenir colisiones entre actividades en la misma franja horaria | Media |
-| 14 | **Configurar perfil y preferencias:** Ajustar tema visual (claro/oscuro), horas visibles del horario y datos de usuario | Baja |
-| 15 | **Contactar vía correo electrónico:** Apertura directa del gestor de correo (Intent Android) con el contacto asignado a la actividad | Baja |
-| 16 | **Exportar horario y datos:** Exportación de cuadrícula y eventos a JSON / iCalendar (.ics) mediante SAF (Storage Access Framework) | Baja |
-| 17 | **Importar horario y datos:** Carga de horarios compartidos en formato estándar | Baja |
-| 18 | **Sincronización remota (Fase 2):** Respaldo y sincronización con base de datos / API en la nube | Baja |
+| 14 | **Gestión de permisos:** El usuario tiene restricciones para modificar y el administrador tiene permisos totales | Media |
+| 15 | **Conexión remota:** Respaldo y sincronización con base de datos / API en la nube | Media |
+| 16 | **Panel de administración WPF:** Mostrar un resumen general de actividades, horarios, eventos y usuarios desde la aplicación de escritorio. | Media |
+| 17 | **Gestión de usuarios WPF:** Permitir consultar, invitar y gestionar los usuarios que tienen acceso a los horarios compartidos. | Media |
+| 18 | **Modificar datos usuario:** Ajustar tema visual (claro/oscuro), horas visibles del horario y datos de usuario (nombre, correo) | Baja |
+| 19 | **Contactar vía correo electrónico:** Apertura directa del gestor de correo (Intent Android) con el contacto asignado a la actividad | Baja |
+| 20 | **Exportar e importar horario y datos!:** Exportación de cuadrícula y eventos a JSON / iCalendar (.ics) mediante SAF (Storage Access Framework) y carga de horarios compartidos en formato estándar | Baja |
+| 21 | **Gestión de copias de seguridad WPF:** Permitir generar y restaurar copias de seguridad de la información almacenada. | Baja |
+| 22 | **Configuración general WPF:** Permitir modificar las preferencias generales y opciones de funcionamiento de la aplicación de escritorio. | Baja |
 
 ## Riesgos y mitigación
 
@@ -98,14 +120,11 @@ La solución estará compuesta por dos aplicaciones independientes que compartir
 
 <!-- * -->
 
-1. **<!-- * -->:**
-   - <!-- * -->
-2. **<!-- * -->:**
-   - <!-- * -->
-3. **<!-- * -->:**
-   - <!-- * -->
-4. **<!-- * -->:**
-   - <!-- * -->
+1. **Aaron Quirant Chacón (Gestor)** - Desarrollo de la ventana principal, navegación entre secciones y dashboard administrativo.
+2. **Álvaro Monsonis Mas (Analista)** - Desarrollo de las interfaces de gestión de actividades, categorías y horarios.
+3. **Ayrton Didier Sella (Divergente)** - Desarrollo del calendario, gestión de eventos y visualización de estadísticas.
+4. **Erick Palma Banda (Analista)** - Desarrollo del inicio de sesión, gestión de usuarios, permisos y control de asistencia.
+5. **Illia Zhuravel (Colaborador)** - Desarrollo de la configuración, importación y exportación de datos y copias de seguridad.
 
 ## Organización repositorio
 
@@ -122,4 +141,5 @@ https://github.com/aiaea-dam/proyecto.git
 |            |-- Illia_Zhuravel.md
 |-- backend/
 |-- frontend-android/
+|-- frontend-wpf/
 ```
