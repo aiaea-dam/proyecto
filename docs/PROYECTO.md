@@ -131,6 +131,9 @@ https://github.com/aiaea-dam/proyecto.git
 |-- docs/
 |     |-- PROYECTO.md
 |     |-- icono_app.png
+|     |-- sprints
+|            |-- sprint1
+|                   |-- planning.md
 |     |-- diarios
 |            |-- Aaron_Quirant.md
 |            |-- Alvaro_Monsonis.md
