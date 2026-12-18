@@ -1,10 +1,10 @@
-# Daily [1]
+# Daily 1
 
 ## Información
 - Nombre: Timely
 - Sprint actual: 1
 - Fecha: 17/12/2026, 13:55 - 13:59 (4 minutos)
-- Lugar: [Discord / clase]
+- Lugar: Durante clase proyecto
 - Scrum Master: Álvaro
 - Asistentes: Ayrton, Illia, Aaron, Álvaro
 - Ausentes: Erick
